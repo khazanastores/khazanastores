@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Connect</title>
+  <meta name="description"
+    content="Secure admin login for Connect Portal. Access your analytics dashboard with two-step verification.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Favicon -->
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="images/favicon.ico" sizes="128x128">
+
+  <!-- Google Fonts — Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Admin Stylesheet -->
+  <link rel="stylesheet" href="css/admin.css">
+
+  <!-- Premium Monochrome Override Styles for Split Screen Layout -->
+  <style>
+    .auth-branding {
+      width: 100% !important;
+      max-width: 500px !important;
+      height: 100vh !important;
+      background: radial-gradient(circle at 20% 20%, #1a2233 0%, #0d1117 65%, #05070a 100%) !important;
+      background-size: cover !important;
+      background-position: center !important;
+      flex-shrink: 0 !important;
+      position: relative !important;
+      background-color: #0d1117 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      padding: 48px !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    .auth-branding::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    
+    .auth-form-panel {
+      background-color: #ffffff !important;
+    }
+    
+    /* Responsive Split screen */
+    @media (max-width: 768px) {
+      .auth-branding {
+        display: none !important;
+      }
+      .auth-container {
+        flex-direction: column !important;
+      }
+    }
+    
+    /* Monochrome input borders, focus outlines & checkboxes */
+    .input-wrapper input:focus {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05) !important;
+    }
+    .input-wrapper input:focus ~ .input-icon,
+    .input-wrapper input:focus + .input-icon,
+    .input-wrapper:has(input:focus) .input-icon {
+      color: #000000 !important;
+    }
+    
+    .custom-checkbox input:checked + .checkmark {
+      background: #000000 !important;
+      border-color: #000000 !important;
+    }
+    
+    /* Primary buttons */
+    .btn-primary-admin {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 1px solid #000000 !important;
+    }
+    .btn-primary-admin:hover {
+      background: #1f1f1f !important;
+      border-color: #1f1f1f !important;
+    }
+    
+    /* OTP confirm box styles */
+    .otp-input:focus {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05) !important;
+    }
+    
+    /* Label highlights and links */
+    #maskedEmail {
+      color: #000000 !important;
+    }
+    .resend-btn {
+      color: #000000 !important;
+    }
+    .resend-btn:hover {
+      color: #1f1f1f !important;
+    }
+    .back-btn {
+      color: #000000 !important;
+    }
+    .back-btn:hover {
+      background: #f1f5f9 !important;
+    }
+    .verify-icon-ring {
+      border-color: #000000 !important;
+      color: #000000 !important;
+    }
+    .redirect-bar {
+      background: #000000 !important;
+    }
+  </style>
+</head>
+
+<body class="admin-auth-page">
+
+  <div class="auth-container">
+
+    <!-- ============================================
+         LEFT PANEL — BRANDING
+         ============================================ -->
+    <div class="auth-branding">
+      <div style="position:relative; z-index:2; color:#fff;">
+        <div style="display:inline-flex; align-items:center; gap:8px; padding:6px 14px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:99px; margin-bottom:20px; font-size:12px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;">
+          <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block;"></span>
+          Secure Portal Console
+        </div>
+        <h1 style="font-size:32px; font-weight:800; line-height:1.2; margin-bottom:12px; letter-spacing:-0.5px; color:#ffffff;">Connect Portal</h1>
+        <p style="font-size:14px; color:#9ca3af; line-height:1.6; margin:0;">Unified Lead Intake, Contact Directory & Multi-Channel Marketing Campaigns.</p>
+      </div>
+    </div>
+
+
+    <!-- ============================================
+         RIGHT PANEL — AUTH FORM
+         ============================================ -->
+    <div class="auth-form-panel">
+      <div class="auth-form-wrapper">
+
+        <!-- ========== STEP 1: LOGIN ========== -->
+        <div id="loginStep" class="auth-step active">
+          <div class="auth-form-header" style="text-align: center; margin-bottom: 32px;">
+            <!-- Centered Logo -->
+            <div style="margin-bottom: 24px;">
+              <img src="images/logo.png" alt="Connect" style="height: 48px; width: auto; margin: 0 auto; display: block;">
+            </div>
+
+            <h2 style="font-size: 28px; font-weight: 700; color: var(--admin-text); margin-bottom: 8px;">Welcome Back</h2>
+            <p style="font-size: 15px; color: var(--admin-text-secondary); margin: 0;">Enter your email to receive a secure login code</p>
+          </div>
+
+          <form id="loginForm" class="auth-form" novalidate>
+            <!-- Email Field -->
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label for="email" style="display: block; font-size: 13.5px; font-weight: 600; color: var(--admin-text); margin-bottom: 8px;">Email Address</label>
+              <div class="input-wrapper">
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="email" id="email" name="email" placeholder="info@website.com" required autocomplete="email"
+                  spellcheck="false">
+              </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="form-options" style="margin-bottom: 24px;">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="rememberMe" name="rememberMe">
+                <span class="checkmark"></span>
+                <span class="checkbox-label">Remember me for 30 days</span>
+              </label>
+            </div>
+
+             <!-- Turnstile Widget -->
+             <div id="turnstileContainer" style="margin-bottom: 20px; display: none; justify-content: center;"></div>
+
+             <!-- Submit Button -->
+             <button type="submit" class="btn-primary-admin" id="loginBtn">
+               <span class="btn-text">Send Code</span>
+               <span class="btn-loader"><i class="fas fa-circle-notch fa-spin"></i> Sending...</span>
+             </button>
+           </form>
+
+          <!-- Security Note -->
+          <div style="margin: 20px 0 10px; text-align: center;">
+            <span style="font-size: 11.5px; color: var(--admin-text-secondary);"><i class="fas fa-shield-halved" style="color:#10b981; margin-right:4px;"></i> 256-bit Encrypted Session Verification</span>
+          </div>
+
+          <!-- Footer -->
+          <p class="auth-footer-text">
+            Protected by enterprise-grade encryption
+            <i class="fas fa-lock" style="font-size: 11px; opacity: 0.4;"></i>
+          </p>
+        </div>
+
+
+        <!-- ========== STEP 2: TWO-STEP VERIFICATION ========== -->
+        <div id="verifyStep" class="auth-step">
+          <div class="auth-form-header" style="text-align: center;">
+            <!-- Back Button -->
+            <button class="back-btn" id="backToLogin" type="button" aria-label="Go back to login">
+              <i class="fas fa-arrow-left"></i>
+            </button>
+
+            <!-- Shield Icon -->
+            <div class="verify-icon">
+              <div class="verify-icon-ring">
+                <i class="fas fa-shield-halved"></i>
+              </div>
+            </div>
+
+            <h2 style="font-size: 26px; font-weight: 700; color: var(--admin-text); margin-top: 16px; margin-bottom: 8px;">Two-Step Verification</h2>
+            <p style="font-size: 15px; color: var(--admin-text-secondary); line-height: 1.6; margin: 0;">We've sent a 6-digit verification code to<br><strong id="maskedEmail" style="color: var(--admin-primary); font-weight: 600;">in••••••@website.com</strong></p>
+          </div>
+
+          <form id="verifyForm" class="auth-form" novalidate>
+            <!-- OTP Inputs -->
+            <div class="otp-container" id="otpContainer">
+              <input type="text" class="otp-input" maxlength="1" data-index="0" inputmode="numeric" pattern="[0-9]"
+                autocomplete="one-time-code" aria-label="Digit 1">
+              <input type="text" class="otp-input" maxlength="1" data-index="1" inputmode="numeric" pattern="[0-9]"
+                aria-label="Digit 2">
+              <input type="text" class="otp-input" maxlength="1" data-index="2" inputmode="numeric" pattern="[0-9]"
+                aria-label="Digit 3">
+              <div class="otp-separator">—</div>
+              <input type="text" class="otp-input" maxlength="1" data-index="3" inputmode="numeric" pattern="[0-9]"
+                aria-label="Digit 4">
+              <input type="text" class="otp-input" maxlength="1" data-index="4" inputmode="numeric" pattern="[0-9]"
+                aria-label="Digit 5">
+              <input type="text" class="otp-input" maxlength="1" data-index="5" inputmode="numeric" pattern="[0-9]"
+                aria-label="Digit 6">
+            </div>
+
+            <!-- Verify Button -->
+            <button type="submit" class="btn-primary-admin" id="verifyBtn">
+              <span class="btn-text">Verify & Continue</span>
+              <span class="btn-loader"><i class="fas fa-circle-notch fa-spin"></i> Verifying...</span>
+            </button>
+          </form>
+
+          <!-- Resend Code -->
+          <div class="resend-section">
+            <p class="resend-text">Didn't receive the code?</p>
+            <button class="resend-btn" id="resendBtn" type="button" disabled>
+              Resend Code <span id="resendTimer">(30s)</span>
+            </button>
+          </div>
+        </div>
+
+
+        <!-- ========== STEP 2.5: GOOGLE AUTHENTICATOR (2FA) ========== -->
+        <div id="totpStep" class="auth-step">
+          <div class="auth-form-header" style="text-align: center;">
+            <!-- Back Button -->
+            <button class="back-btn" id="backToOtp" type="button" aria-label="Go back to OTP">
+              <i class="fas fa-arrow-left"></i>
+            </button>
+
+            <!-- Shield Icon -->
+            <div class="verify-icon">
+              <div class="verify-icon-ring" style="background: rgba(0,0,0,0.03); color: #000000;">
+                <i class="fas fa-key"></i>
+              </div>
+            </div>
+
+            <h2 style="font-size: 26px; font-weight: 700; color: var(--admin-text); margin-top: 16px; margin-bottom: 8px;">Google Authenticator</h2>
+            <p style="font-size: 15px; color: var(--admin-text-secondary); line-height: 1.6; margin: 0;">Enter the 6-digit verification code from your Google Authenticator app.</p>
+          </div>
+
+          <form id="totpForm" class="auth-form" novalidate style="margin-top: 24px;">
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label for="totpCode" style="display: block; font-size: 13.5px; font-weight: 600; color: var(--admin-text); margin-bottom: 8px; text-align: center;">Authenticator Code</label>
+              <div class="input-wrapper">
+                <i class="fas fa-key input-icon"></i>
+                <input type="text" id="totpCode" name="totpCode" placeholder="000 000" required maxlength="6"
+                  style="text-align:center;font-weight:600;letter-spacing:6px;font-size:20px;" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*">
+              </div>
+            </div>
+
+            <!-- Verify Button -->
+            <button type="submit" class="btn-primary-admin" id="totpVerifyBtn">
+              <span class="btn-text">Verify & Log In</span>
+              <span class="btn-loader"><i class="fas fa-circle-notch fa-spin"></i> Verifying...</span>
+            </button>
+          </form>
+        </div>
+
+
+        <!-- ========== STEP 3: SUCCESS ========== -->
+        <div id="successStep" class="auth-step">
+          <div class="success-content">
+            <!-- Animated Checkmark -->
+            <div class="success-checkmark">
+              <div class="check-icon">
+                <span class="icon-line line-tip"></span>
+                <span class="icon-line line-long"></span>
+                <div class="icon-circle"></div>
+                <div class="icon-fix"></div>
+              </div>
+            </div>
+
+            <h2>Verification Successful!</h2>
+            <p>Redirecting you to the dashboard...</p>
+
+            <!-- Progress Bar -->
+            <div class="redirect-progress">
+              <div class="redirect-bar"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- API Client (load first) -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <!-- Admin JavaScript -->
+  <script src="js/admin.js?v=3"></script>
+</body>
+
+</html>

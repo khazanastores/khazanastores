@@ -1,0 +1,224 @@
+-- ============================================================
+-- Connect CRM & Campaign Portal Database Schema
+-- Database: connect-db
+-- Migration: 0001_initial
+-- ============================================================
+
+-- Drop tables if they exist (for idempotency)
+DROP TABLE IF EXISTS notifications;
+DROP TABLE IF EXISTS whatsapp_campaigns;
+DROP TABLE IF EXISTS email_campaigns;
+DROP TABLE IF EXISTS inquiries;
+DROP TABLE IF EXISTS admin_users;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS contacts;
+DROP TABLE IF EXISTS subscribers;
+DROP TABLE IF EXISTS campaign_logs;
+DROP TABLE IF EXISTS email_templates;
+DROP TABLE IF EXISTS settings;
+DROP TABLE IF EXISTS imports;
+DROP TABLE IF EXISTS activity_logs;
+
+-- ============================================================
+-- Admin Users (Whitelist for OTP login)
+-- ============================================================
+CREATE TABLE admin_users (
+  id          TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  email       TEXT NOT NULL UNIQUE,
+  name        TEXT NOT NULL DEFAULT 'Admin',
+  role        TEXT NOT NULL DEFAULT 'admin',
+  is_active   INTEGER NOT NULL DEFAULT 1,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+INSERT INTO admin_users (email, name, role) VALUES ('admin@example.com', 'Admin User', 'superadmin');
+
+-- ============================================================
+-- Users
+-- ============================================================
+CREATE TABLE users (
+  id            TEXT PRIMARY KEY,
+  email         TEXT NOT NULL UNIQUE,
+  name          TEXT NOT NULL,
+  password_hash TEXT,
+  role          TEXT NOT NULL DEFAULT 'admin',
+  is_active     INTEGER NOT NULL DEFAULT 1,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+INSERT INTO users (id, email, name, role, is_active) VALUES ('admin-001', 'admin@example.com', 'Admin User', 'admin', 1);
+
+-- ============================================================
+-- Sessions
+-- ============================================================
+CREATE TABLE sessions (
+  id          TEXT PRIMARY KEY,
+  user_id     TEXT NOT NULL,
+  token       TEXT NOT NULL UNIQUE,
+  expires_at  TEXT NOT NULL,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- ============================================================
+-- Contacts & Subscribers
+-- ============================================================
+CREATE TABLE contacts (
+  id          TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  name        TEXT NOT NULL,
+  email       TEXT UNIQUE,
+  phone       TEXT,
+  source      TEXT DEFAULT 'Manual Import',
+  status      TEXT NOT NULL DEFAULT 'Subscribed',
+  segment     TEXT DEFAULT 'General',
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE subscribers (
+  id          TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  email       TEXT NOT NULL UNIQUE,
+  status      TEXT NOT NULL DEFAULT 'Subscribed',
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+INSERT INTO contacts (name, email, phone, source, status, segment) VALUES
+  ('Alex Morgan',   'alex.morgan@example.com',   '9825012345', 'Website Form',  'Subscribed', 'General'),
+  ('Sarah Jenkins', 'sarah.jenkins@example.com', '9012345678', 'Manual Import', 'Subscribed', 'VIP'),
+  ('David Chen',    'david.chen@example.com',    '8980123456', 'Ad Campaign',   'Subscribed', 'General');
+
+-- ============================================================
+-- Inquiries (Sales Leads)
+-- ============================================================
+CREATE TABLE inquiries (
+  id           TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  first_name   TEXT NOT NULL,
+  surname      TEXT NOT NULL,
+  phone        TEXT NOT NULL,
+  email        TEXT,
+  inquiry_type TEXT NOT NULL DEFAULT 'General',
+  notes        TEXT,
+  created_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+INSERT INTO inquiries (first_name, surname, phone, email, inquiry_type, notes) VALUES
+  ('Rahul',  'Mehta',  '9825012345', 'rahul.mehta@example.com',  'Web Inquiry',      'Interested in product overview'),
+  ('Sneha',  'Patel',  '9012345678', 'sneha.patel@example.com',  'General',          'Requested brochure'),
+  ('Vikram', 'Shah',   '8980123456', 'vikram.shah@example.com',  'Existing Client',  'Looking for upgrade options'),
+  ('Neha',   'Sharma', '7676767676', 'neha.sharma@example.com',  'Subscriber',       'Newsletter lead');
+
+-- ============================================================
+-- Email Campaigns
+-- ============================================================
+CREATE TABLE email_campaigns (
+  id          TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  name        TEXT NOT NULL,
+  subject     TEXT NOT NULL,
+  audience    TEXT NOT NULL DEFAULT 'All',
+  status      TEXT NOT NULL DEFAULT 'Draft',
+  body_html   TEXT,
+  open_rate   TEXT DEFAULT '0.0%',
+  click_rate  TEXT DEFAULT '0.0%',
+  sent_at     TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+INSERT INTO email_campaigns (name, subject, audience, status, open_rate, click_rate, sent_at) VALUES
+  ('Welcome Newsletter',     'Welcome to our platform updates',    'All',     'Sent', '28.4%', '5.1%', datetime('now', '-8 days')),
+  ('Monthly Product Digest', 'Check out the new features this month', 'General', 'Sent', '22.1%', '3.9%', datetime('now', '-6 days'));
+
+-- ============================================================
+-- WhatsApp Campaigns
+-- ============================================================
+CREATE TABLE whatsapp_campaigns (
+  id             TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  name           TEXT NOT NULL,
+  template_name  TEXT NOT NULL DEFAULT 'Custom Message',
+  audience       TEXT NOT NULL DEFAULT 'All',
+  status         TEXT NOT NULL DEFAULT 'Draft',
+  message        TEXT,
+  media_type     TEXT DEFAULT 'none',
+  media_url      TEXT,
+  delivered_rate TEXT DEFAULT '0.0%',
+  read_rate      TEXT DEFAULT '0.0%',
+  sent_at        TEXT,
+  created_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+INSERT INTO whatsapp_campaigns (name, template_name, audience, status, delivered_rate, read_rate, sent_at) VALUES
+  ('Feature Announcement Alert', 'New Feature Launch', 'Existing Client', 'Sent', '99.4%', '89.2%', datetime('now', '-10 days')),
+  ('Subscription Reminder',      'Reminder Notice',    'Web Inquiry',     'Sent', '98.7%', '84.5%', datetime('now', '-7 days'));
+
+-- ============================================================
+-- Campaign Logs
+-- ============================================================
+CREATE TABLE campaign_logs (
+  id            TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  campaign_id   TEXT NOT NULL,
+  campaign_type TEXT NOT NULL,
+  recipient     TEXT NOT NULL,
+  status        TEXT NOT NULL,
+  error         TEXT,
+  sent_at       TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- ============================================================
+-- Email Templates
+-- ============================================================
+CREATE TABLE email_templates (
+  id          TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  name        TEXT NOT NULL,
+  subject     TEXT,
+  body_html   TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- ============================================================
+-- Notifications
+-- ============================================================
+CREATE TABLE notifications (
+  id          TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  type        TEXT NOT NULL DEFAULT 'System',
+  icon        TEXT NOT NULL DEFAULT 'fa-bell',
+  title       TEXT NOT NULL,
+  description TEXT NOT NULL,
+  is_read     INTEGER NOT NULL DEFAULT 0,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+INSERT INTO notifications (type, icon, title, description, is_read) VALUES
+  ('System',    'fa-key',       'Backend Connected',        'Cloudflare Workers D1 database connected successfully.', 0),
+  ('Inquiries', 'fa-user-plus', 'Sample Lead Received',     'A sample inquiry has been loaded.', 1),
+  ('Campaigns', 'fa-envelope',  'Campaign Engine Ready',    'Connect Campaign Manager is initialized and ready.', 1);
+
+-- ============================================================
+-- Settings
+-- ============================================================
+CREATE TABLE settings (
+  id          TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  key         TEXT NOT NULL UNIQUE,
+  value       TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- ============================================================
+-- Imports
+-- ============================================================
+CREATE TABLE imports (
+  id            TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  filename      TEXT NOT NULL,
+  status        TEXT NOT NULL,
+  records_count INTEGER NOT NULL DEFAULT 0,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- ============================================================
+-- Activity Logs
+-- ============================================================
+CREATE TABLE activity_logs (
+  id          TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  user_id     TEXT,
+  action      TEXT NOT NULL,
+  details     TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);

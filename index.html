@@ -1,933 +1,178 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<!doctype html>
+<html lang="en" data-theme="black">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Khazana Stores | Premium Furniture Stores</title>
-  <meta name="description"
-    content="Explore B. - Premium furniture crafted with natural materials and thoughtful details for modern living. Browse living room, dining room, and bedroom collections.">
-
-  <!-- Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-
-  <!-- Core Stylesheet -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:,">
+  <title>Khazana Stores — Luxury Furniture, Brass &amp; Ceramic Décor</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/custom.css">
 </head>
+<body data-page="home">
 
-<body class="fur-body tft-redesign-layout fur-layout-classic">
-  <div class="fur-app-layout">
+<div data-component="header"></div>
 
-    <!-- HEADER START -->
-    <div data-include="modules/simple-header.html"></div>
-<div data-include="modules/fullscreen-slider.html"></div>
-    <!-- HEADER END -->
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-label="Featured collections">
+    <div class="slide active">
+      <img src="assets/images/hero-1.webp" alt="Luxury living room styled by Khazana Stores">
+      <div class="slide-copy"><h1>Quiet Grandeur</h1><a class="btn on-img" href="catalogue.html">Furniture</a></div>
+    </div>
+    <div class="slide">
+      <img src="assets/images/hero-2.webp" alt="Premium furniture setting at Khazana Stores">
+      <div class="slide-copy"><h2>Sit Deeper</h2><a class="btn on-img" href="catalogue.html?cat=recliner-sofa">Recliners</a></div>
+    </div>
+    <div class="slide">
+      <img src="assets/images/hero-3.webp" alt="Handcrafted brass sculptures and gifts">
+      <div class="slide-copy"><h2>Handcrafted in Brass</h2><a class="btn on-img" href="shop.html?cat=Brass+Sculptures">Brass Sculptures</a></div>
+    </div>
+    <div class="slide">
+      <img src="assets/images/hero-4.webp" alt="Styled home décor interior">
+      <div class="slide-copy"><h2>The Finishing Touch</h2><a class="btn on-img" href="shop.html?cat=Ceramic+Vases">Home Décor</a></div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
 
-    <!-- SYSTEM LEVEL: MAIN CONTENT PANEL (SCROLLABLE) -->
-    <main class="fur-main">
-
-      <!-- REDESIGNED TOP BAR -->
-      <div class="tft-top-bar">
-        <div class="tft-top-bar__search">
-          <svg class="tft-top-bar__search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" placeholder="Search furniture, decor, artifacts.." aria-label="Search">
-        </div>
-        <div class="tft-top-bar__actions">
-
-          <button class="tft-top-bar__action-btn" aria-label="Profile">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-          </button>
-          <button class="tft-top-bar__action-btn tft-top-bar__action-btn--cart" aria-label="Shopping Cart">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="8" cy="21" r="1"></circle>
-              <circle cx="19" cy="21" r="1"></circle>
-              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
-            </svg>
-            <span class="tft-top-bar__cart-count">2</span>
-          </button>
-        </div>
+  <!-- SHOP . GIFT . STYLE . -->
+  <section class="section" id="shop">
+    <div class="wrap">
+      <div class="section-head"><h2>Shop. Gift. Style.</h2></div>
+      <div class="pager" data-pager>
+        <button type="button" class="chev prev" aria-label="Previous categories"><svg viewBox="0 0 24 44"><path d="M20 4L6 22l14 18"/></svg></button>
+        <div class="pager-view"><div class="pager-track">
+          <a class="cat-card" href="shop.html?cat=Brass+Gifts"><div class="ph"><img src="assets/images/cat-brass-gifts.webp" alt="Brass gifts collection" loading="lazy"></div><h3>Brass Gifts <span>&gt;</span></h3></a>
+          <a class="cat-card" href="shop.html?cat=Brass+Sculptures"><div class="ph"><img src="assets/images/cat-brass-sculptures.webp" alt="Brass sculptures collection" loading="lazy"></div><h3>Brass Sculptures <span>&gt;</span></h3></a>
+          <a class="cat-card" href="shop.html?cat=Ceramic+Gifts"><div class="ph"><img src="assets/images/cat-ceramic-gifts.webp" alt="Ceramic gifts collection" loading="lazy"></div><h3>Ceramic Gifts <span>&gt;</span></h3></a>
+          <a class="cat-card" href="shop.html?cat=Ceramic+Vases"><div class="ph"><img src="assets/images/cat-ceramic-vases.webp" alt="Ceramic vases collection" loading="lazy"></div><h3>Ceramic Vases <span>&gt;</span></h3></a>
+        </div></div>
+        <button type="button" class="chev next" aria-label="Next categories"><svg viewBox="0 0 24 44"><path d="M4 4l14 18L4 40"/></svg></button>
       </div>
+    </div>
+  </section>
 
-      <!-- HERO SECTION START -->
-      <section id="wp-block-hero-split" class="tft-hero-split" aria-label="ART THAT TELLS A STORY">
-        <div class="tft-hero-split__container">
+  <!-- GIFTING SPLIT -->
+  <section class="section" id="gifting" style="padding-top:0">
+    <div class="wrap split">
+      <div class="big-ph"><img src="assets/images/gifting-display.webp" alt="Khazana Stores gifting and décor display" loading="lazy"></div>
+      <div class="split-copy">
+        <button type="button" class="chev prev" id="giftPrev" aria-label="Previous gift"><svg viewBox="0 0 24 44"><path d="M20 4L6 22l14 18"/></svg></button>
+        <img class="thumb" id="giftThumb" src="assets/products/brass-blue-dancing-ganesha.webp" alt="Brass Blue Dancing Ganesha" loading="lazy">
+        <button type="button" class="chev next" id="giftNext" aria-label="Next gift"><svg viewBox="0 0 24 44"><path d="M4 4l14 18L4 40"/></svg></button>
+        <h2>Gifting</h2>
+        <p>For every occasion — brass keepsakes and ceramic pieces, wrapped and ready to give.</p>
+        <a class="btn" href="shop.html?cat=Brass+Gifts">Explore</a>
+      </div>
+    </div>
+  </section>
 
-          <!-- Left side: Curated for calm card -->
-          <div class="tft-hero-split__left">
-            <!-- Vertical Slider Dots -->
-            <div class="tft-hero-split__dots-vertical">
-              <span class="tft-hero-split__vertical-dot tft-hero-split__vertical-dot--active"></span>
-              <span class="tft-hero-split__vertical-dot"></span>
-              <span class="tft-hero-split__vertical-dot"></span>
-            </div>
+  <!-- FULL-BLEED BANNER -->
+  <section class="banner" id="furniture">
+    <img class="bg" src="assets/images/banner-furniture.webp" alt="Luxury furniture interior" loading="lazy">
+    <div class="banner-copy">
+      <h2>Comfort, Composed</h2>
+      <a class="btn on-img" href="catalogue.html">Furniture</a>
+    </div>
+  </section>
 
-            <div class="tft-hero-split__left-content">
-              <span class="tft-hero-split__tagline">Tagline</span>
-              <h1 class="tft-hero-split__title">
-                <span class="tft-hero-split__title-script"></span>
-              </h1>
-              <p class="tft-hero-split__description">Description</p>
-              <div class="tft-hero-split__actions">
-                <a href="#" class="tft-hero-split__btn-primary">
-                  <span>Shop New Arrivals</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-                <a href="#" class="tft-hero-split__link-explore">
-                  <span>Explore Collections</span>
-                </a>
-              </div>
-            </div>
-          </div>
+  <!-- WHAT'S NEW -->
+  <section class="section" id="new">
+    <div class="wrap">
+      <div class="section-head"><h2>What's New</h2><p>Timeless designs. Premium craftsmanship. Exceptional comfort.</p></div>
+      <div class="pager" data-pager>
+        <button type="button" class="chev prev" aria-label="Previous products"><svg viewBox="0 0 24 44"><path d="M20 4L6 22l14 18"/></svg></button>
+        <div class="pager-view"><div class="pager-track" id="productGrid"></div></div>
+        <button type="button" class="chev next" aria-label="Next products"><svg viewBox="0 0 24 44"><path d="M4 4l14 18L4 40"/></svg></button>
+      </div>
+    </div>
+  </section>
 
-          <!-- Right side: Cinematic Image Panel -->
-          <div class="tft-hero-split__right" style="background-image: url('assets/img/fur_room_living.png');">
-            <div class="tft-hero-split__right-overlay"></div>
+  <!-- FULL-BLEED TILES -->
+  <section class="tiles" aria-label="Shop by collection">
+    <a class="tile" href="shop.html?cat=Brass+Sculptures"><img src="assets/images/cat-brass-sculptures.webp" alt="Brass sculptures" loading="lazy"><span class="tag">Sculptures</span></a>
+    <a class="tile" href="shop.html?cat=Brass+Gifts"><img src="assets/images/cat-brass-gifts.webp" alt="Brass gifts" loading="lazy"><span class="tag">Gifting</span></a>
+    <a class="tile" href="shop.html?cat=Ceramic+Vases"><img src="assets/images/cat-ceramic-vases.webp" alt="Ceramic vases" loading="lazy"><span class="tag">Ceramic Vases</span></a>
+  </section>
 
-            <!-- Bottom-Right Slider Arrows -->
-            <div class="tft-hero-split__arrows">
-              <button class="tft-hero-split__arrow-btn tft-hero-split__arrow-btn--prev"
-                aria-label="Previous slider slide">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="19" y1="12" x2="5" y2="12"></line>
-                  <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-              </button>
-              <button class="tft-hero-split__arrow-btn tft-hero-split__arrow-btn--next" aria-label="Next slider slide">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </button>
-            </div>
-          </div>
+  <!-- COLLECTIONS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Collections</h2></div>
+      <div class="pager" data-pager>
+        <button type="button" class="chev prev" aria-label="Previous collections"><svg viewBox="0 0 24 44"><path d="M20 4L6 22l14 18"/></svg></button>
+        <div class="pager-view"><div class="pager-track">
+          <a class="col-card" href="stores.html"><div class="ph"><img src="assets/images/showroom.webp" alt="Khazana Stores showroom" loading="lazy"></div><h3>The Showroom <span>&gt;</span></h3></a>
+          <a class="col-card" href="shop.html?cat=Ceramic+Vases"><div class="ph"><img src="assets/images/cat-ceramic-vases.webp" alt="Ceramic vases" loading="lazy"></div><h3>Ceramic Vases <span>&gt;</span></h3></a>
+          <a class="col-card" href="shop.html?cat=Brass+Gifts"><div class="ph"><img src="assets/images/cat-brass-gifts.webp" alt="Brass gifts" loading="lazy"></div><h3>Brass Gifts <span>&gt;</span></h3></a>
+          <a class="col-card" href="catalogue.html"><div class="ph"><img src="assets/images/hero-1.webp" alt="Furniture collection" loading="lazy"></div><h3>Furniture <span>&gt;</span></h3></a>
+        </div></div>
+        <button type="button" class="chev next" aria-label="Next collections"><svg viewBox="0 0 24 44"><path d="M4 4l14 18L4 40"/></svg></button>
+      </div>
+    </div>
+  </section>
 
-        </div>
-      </section>
-      <!-- HERO SECTION END -->
-
-
-
-      <!-- PAINTINGS SECTION START -->
-      <section class="tft-nb" id="wp-block-curator-notebook" aria-label="Curated Material Pairings">
-        <div class="tft-nb__container">
-          <div class="tft-nb__header">
-            <span class="tft-nb__eyebrow">Art That Belongs to Your Home</span>
-            <h2 class="tft-nb__title">Exclusive <span class="tft-nb__title-italic">Paintings</span></h2>
-            <p class="tft-nb__subtitle">Original artworks crafted exclusively for Khazana Stores, bringing beauty and
-              character to your space. Discover distinctive designs created to complement your interiors with timeless
-              elegance.</p>
-          </div>
-          <div class="tft-nb__grid">
-
-            <!-- Pairing 1: Tactile Luxe -->
-            <article class="tft-nb__card">
-              <div class="tft-nb__card-media">
-                <img class="tft-nb__card-img" src="assets/img/fur_pairing_boucle_brass.png"
-                  alt="Curated palette: Bouclé and Brass" width="400" height="300" loading="lazy">
-              </div>
-              <div class="tft-nb__card-body">
-                <span class="tft-nb__card-tag">KERALA MURAL ART</span>
-                <h3 class="tft-nb__card-title">Lord Ganesh</h3>
-                <p class="tft-nb__card-desc">Bring divine grace and vibrant energy to your space with this Kerala Mural
-                  Art–inspired Lord Ganesh painting. Handcrafted on canvas with rich multicolour detailing, it adds a
-                  traditional yet elegant artistic touch.</p>
-                <div class="tft-nb__palette">
-                  <div class="tft-nb__palette-item">
-                    <span class="tft-nb__dot"
-                      style="background-color: var(--fur-ref-beige-50); border: 1px solid var(--fur-border);"></span>
-                    <span class="tft-nb__swatch-name">Ivory Bouclé</span>
-                  </div>
-                  <div class="tft-nb__palette-item">
-                    <span class="tft-nb__dot" style="background-color: var(--fur-ref-lime-500);"></span>
-                    <span class="tft-nb__swatch-name">Brushed Brass</span>
-                  </div>
-                  <div class="tft-nb__palette-item">
-                    <span class="tft-nb__dot" style="background-color: var(--fur-ref-charcoal);"></span>
-                    <span class="tft-nb__swatch-name">Matte Black</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Pairing 2: Modern Organic -->
-            <article class="tft-nb__card">
-              <div class="tft-nb__card-media">
-                <img class="tft-nb__card-img" src="assets/img/fur_pairing_oak_linen.png"
-                  alt="Curated palette: Oak and Linen" width="400" height="300" loading="lazy">
-              </div>
-              <div class="tft-nb__card-body">
-                <span class="tft-nb__card-tag">KERALA MURAL ART</span>
-                <h3 class="tft-nb__card-title">Lord Vishnu</h3>
-                <p class="tft-nb__card-desc">Celebrate the timeless presence of Lord Vishnu through this beautifully
-                  detailed Kerala Mural Art–inspired canvas painting. Rich colours and intricate artistry create a
-                  striking focal point for your home or sacred space.</p>
-                <div class="tft-nb__palette">
-                  <div class="tft-nb__palette-item">
-                    <span class="tft-nb__dot" style="background-color: var(--fur-ref-beige-dark-muted);"></span>
-                    <span class="tft-nb__swatch-name">White Oak</span>
-                  </div>
-                  <div class="tft-nb__palette-item">
-                    <span class="tft-nb__dot" style="background-color: var(--fur-ref-beige-200);"></span>
-                    <span class="tft-nb__swatch-name">Natural Linen</span>
-                  </div>
-                  <div class="tft-nb__palette-item">
-                    <span class="tft-nb__dot" style="background-color: var(--fur-ref-forest-700);"></span>
-                    <span class="tft-nb__swatch-name">Olive Branch</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Pairing 3: Sculptural Warmth -->
-            <article class="tft-nb__card">
-              <div class="tft-nb__card-media">
-                <img class="tft-nb__card-img" src="assets/img/fur_pairing_travertine_walnut.png"
-                  alt="Curated palette: Travertine and Walnut" width="400" height="300" loading="lazy">
-              </div>
-              <div class="tft-nb__card-body">
-                <span class="tft-nb__card-tag">KERALA MURAL ART</span>
-                <h3 class="tft-nb__card-title">Lord Shiva Family</h3>
-                <p class="tft-nb__card-desc">A beautiful portrayal of Lord Shiva and his divine family, inspired by the
-                  rich traditions of Kerala Mural Art. Vibrant colours and intricate canvas detailing bring warmth,
-                  spirituality, and artistic elegance to your interiors.</p>
-                <div class="tft-nb__palette">
-                  <div class="tft-nb__palette-item">
-                    <span class="tft-nb__dot" style="background-color: var(--fur-ref-beige-300);"></span>
-                    <span class="tft-nb__swatch-name">Honed Travertine</span>
-                  </div>
-                  <div class="tft-nb__palette-item">
-                    <span class="tft-nb__dot" style="background-color: var(--fur-ref-charcoal);"></span>
-                    <span class="tft-nb__swatch-name">Solid Walnut</span>
-                  </div>
-                  <div class="tft-nb__palette-item">
-                    <span class="tft-nb__dot" style="background-color: var(--fur-ref-beige-dark);"></span>
-                    <span class="tft-nb__swatch-name">Raw Clay</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
+  <!-- SHOP THE LOOK -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="look">
+        <button type="button" class="chev prev" id="lookPrev" aria-label="Previous look"><svg viewBox="0 0 24 44"><path d="M20 4L6 22l14 18"/></svg></button>
+        <div class="look-grid">
+          <div class="big-ph"><img id="lookImg" src="assets/images/look-interior.webp" alt="Styled interior at Khazana Stores" loading="lazy"></div>
+          <div class="look-copy">
+            <img class="thumb" id="lookThumb" src="assets/products/brass-multi-green-manjushri.webp" alt="Brass Multi Green Manjushri" loading="lazy">
+            <h3 id="lookName">Brass Multi Green Manjushri</h3>
+            <div class="price" id="lookPrice">₹24,500.00</div>
+            <a class="btn solid" id="lookLink" href="product.html?id=1">View This Product</a>
+            <div class="look-dots" id="lookDots"></div>
           </div>
         </div>
-      </section>
-      <!-- PAINTINGS SECTION END -->
-
-      <!-- REDESIGNED NEW ARRIVALS -->
-      <section id="wp-block-new-arrivals" class="tft-new-arrivals" aria-label="New arrivals curated selection">
-        <div class="tft-new-arrivals__container">
-
-          <!-- Left Info Column -->
-          <div class="tft-new-arrivals__info-col">
-            <div class="tft-new-arrivals__tag">
-              <span>FRESH DESIGNS, MADE TO INSPIRE</span>
-            </div>
-            <h2 class="tft-new-arrivals__title">New <span class="tft-new-arrivals__title-script">Arrivals</span></h2>
-            <p class="tft-new-arrivals__subtitle">Explore our latest additions, thoughtfully selected to bring fresh
-              style and character to your home. Discover new pieces that blend timeless craftsmanship with contemporary
-              living.</p>
-            <a href="shop.html" class="tft-new-arrivals__cta-btn">
-              <span>Explore All New Arrivals</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-
-
-          </div>
-
-          <!-- Right Products Grid / Slider Column -->
-          <div class="tft-new-arrivals__slider-col">
-            <div class="tft-new-arrivals__grid-viewport">
-              <div class="tft-new-arrivals__grid">
-
-                <!-- Product 1 -->
-                <article class="tft-product-card">
-                  <div class="tft-product-card__img-wrap">
-                    <a href="product-single.html" class="tft-product-card__img-link">
-                      <img class="tft-product-card__img" src="assets/img/fur_new_lantern.png"
-                        alt="Japandi Pendant Light" width="280" height="280" loading="lazy" draggable="false">
-                    </a>
-                    <button class="tft-product-card__wishlist" aria-label="Add to wishlist">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path
-                          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                        </path>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="tft-product-card__content">
-                    <span class="tft-product-card__category">Brass Gifts</span>
-                    <h3 class="tft-product-card__title"><a href="product-single.html"
-                        class="tft-product-card__title-link">Royal Brass Diya Set</a></h3>
-                    <p class="tft-product-card__desc">A beautifully crafted brass diya set that adds a warm, traditional
-                      touch to festive décor, pooja spaces, or thoughtful gifting.</p>
-                    <div class="tft-product-card__footer">
-                      <span class="tft-product-card__price">₹4,999</span>
-                      <button class="tft-product-card__add-to-cart" aria-label="Add to cart">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="12" y1="5" x2="12" y2="19"></line>
-                          <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Product 2 -->
-                <article class="tft-product-card">
-                  <div class="tft-product-card__img-wrap">
-                    <a href="product-single.html" class="tft-product-card__img-link">
-                      <img class="tft-product-card__img" src="assets/img/fur_new_sideboard.png"
-                        alt="Minimalist Sideboard" width="280" height="280" loading="lazy" draggable="false">
-                    </a>
-                    <button class="tft-product-card__wishlist" aria-label="Add to wishlist">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path
-                          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                        </path>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="tft-product-card__content">
-                    <span class="tft-product-card__category">Brass Sculptures</span>
-                    <h3 class="tft-product-card__title"><a href="product-single.html"
-                        class="tft-product-card__title-link">Divine Nandi Brass Sculpture</a></h3>
-                    <p class="tft-product-card__desc">A finely detailed brass sculpture inspired by traditional Indian
-                      artistry, bringing elegance and spiritual character to your interiors.</p>
-                    <div class="tft-product-card__footer">
-                      <span class="tft-product-card__price">₹12,500</span>
-                      <button class="tft-product-card__add-to-cart" aria-label="Add to cart">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="12" y1="5" x2="12" y2="19"></line>
-                          <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Product 3 -->
-                <article class="tft-product-card">
-                  <div class="tft-product-card__img-wrap">
-                    <a href="product-single.html" class="tft-product-card__img-link">
-                      <img class="tft-product-card__img" src="assets/img/fur_new_lamp.png" alt="Ceramic Table Lamp"
-                        width="280" height="280" loading="lazy" draggable="false">
-                    </a>
-                    <button class="tft-product-card__wishlist" aria-label="Add to wishlist">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path
-                          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                        </path>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="tft-product-card__content">
-                    <span class="tft-product-card__category">Candle Holders</span>
-                    <h3 class="tft-product-card__title"><a href="product-single.html"
-                        class="tft-product-card__title-link">Antique Glass Candle Holder</a></h3>
-                    <p class="tft-product-card__desc">Add a soft, elegant glow to your space with this timeless candle
-                      holder, designed to complement both classic and contemporary décor.</p>
-                    <div class="tft-product-card__footer">
-                      <span class="tft-product-card__price">₹10,000</span>
-                      <button class="tft-product-card__add-to-cart" aria-label="Add to cart">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="12" y1="5" x2="12" y2="19"></line>
-                          <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Product 4 -->
-                <article class="tft-product-card">
-                  <div class="tft-product-card__img-wrap">
-                    <a href="product-single.html" class="tft-product-card__img-link">
-                      <img class="tft-product-card__img" src="assets/img/fur_new_vases.png" alt="Woven Accent Vases"
-                        width="280" height="280" loading="lazy" draggable="false">
-                    </a>
-                    <button class="tft-product-card__wishlist" aria-label="Add to wishlist">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path
-                          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                        </path>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="tft-product-card__content">
-                    <span class="tft-product-card__category">Ceramic Gifts</span>
-                    <h3 class="tft-product-card__title"><a href="product-single.html"
-                        class="tft-product-card__title-link">Handcrafted Ceramic Vase</a></h3>
-                    <p class="tft-product-card__desc">A stylish ceramic accent that combines artistic charm with
-                      everyday elegance, making it a beautiful choice for gifting or home décor.</p>
-                    <div class="tft-product-card__footer">
-                      <span class="tft-product-card__price">₹7,999</span>
-                      <button class="tft-product-card__add-to-cart" aria-label="Add to cart">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="12" y1="5" x2="12" y2="19"></line>
-                          <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Product 5 -->
-                <article class="tft-product-card">
-                  <div class="tft-product-card__img-wrap">
-                    <a href="product-single.html" class="tft-product-card__img-link">
-                      <img class="tft-product-card__img" src="assets/img/fur_new_vases.png" alt="Woven Accent Vases"
-                        width="280" height="280" loading="lazy" draggable="false">
-                    </a>
-                    <button class="tft-product-card__wishlist" aria-label="Add to wishlist">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path
-                          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                        </path>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="tft-product-card__content">
-                    <span class="tft-product-card__category">Wooden Products</span>
-                    <h3 class="tft-product-card__title"><a href="product-single.html"
-                        class="tft-product-card__title-link">Classic Handcrafted Wooden Box</a></h3>
-                    <p class="tft-product-card__desc">Crafted with natural wooden beauty and timeless detailing, this
-                      versatile piece adds warmth and character to any interior.</p>
-                    <div class="tft-product-card__footer">
-                      <span class="tft-product-card__price">₹7,999</span>
-                      <button class="tft-product-card__add-to-cart" aria-label="Add to cart">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="12" y1="5" x2="12" y2="19"></line>
-                          <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                </article>
-
-              </div>
-            </div>
-
-            <!-- Dots progress indicator & arrow slider -->
-            <div class="tft-new-arrivals__slider-controls">
-              <div class="tft-new-arrivals__dots">
-                <span class="tft-new-arrivals__dot tft-new-arrivals__dot--active"></span>
-                <span class="tft-new-arrivals__dot"></span>
-                <span class="tft-new-arrivals__dot"></span>
-                <span class="tft-new-arrivals__dot"></span>
-              </div>
-            </div>
-
-            <!-- Floating Next Arrow -->
-            <button class="tft-new-arrivals__slider-next" aria-label="Next slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- CUSTOMER PHOTO GALLERY (UGC GRID) -->
-      <section id="wp-block-fur-ugc" class="fur-ugc" aria-labelledby="fur-ugc-heading">
-        <div class="fur-section-header fur-section-header--center">
-          <span class="fur-ugc__tag">#KhazanaStores</span>
-          <h2 id="fur-ugc-heading" class="fur-section-header__title">Inspired by <em>Your</em> Spaces</h2>
-          <p class="fur-section-header__subtitle">Real homes, authentic layouts. Share yours on Instagram with
-            #Khazana Stores to be featured.</p>
-        </div>
-
-        <div class="fur-ugc__grid">
-
-          <article class="fur-ugc__item">
-            <h3 class="sr-only">Gallery item</h3>
-            <div class="fur-ugc__img-wrap">
-              <img class="fur-ugc__img" src="assets/img/fur_ugc_1.png"
-                alt="Customer dining room space styled with white oak chairs" width="400" height="400" loading="lazy">
-              <div class="fur-ugc__hover-info">
-                <span class="fur-ugc__author">Brass Gifts</span>
-                <span class="fur-ugc__city">Thailand Premium Collection</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="fur-ugc__item">
-            <h3 class="sr-only">Gallery item</h3>
-            <div class="fur-ugc__img-wrap">
-              <img class="fur-ugc__img" src="assets/img/fur_ugc_2.png"
-                alt="Luna Lounge Chair in a bright modern reading corner" width="400" height="400" loading="lazy">
-              <div class="fur-ugc__hover-info">
-                <span class="fur-ugc__author">Brass Sculptures</span>
-                <span class="fur-ugc__city">Thailand Premium Collection</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="fur-ugc__item">
-            <h3 class="sr-only">Gallery item</h3>
-            <div class="fur-ugc__img-wrap">
-              <img class="fur-ugc__img" src="assets/img/fur_ugc_3.png" alt="Neutral toned Japandi bedroom styling"
-                width="400" height="400" loading="lazy">
-              <div class="fur-ugc__hover-info">
-                <span class="fur-ugc__author">Ceramic Gifts</span>
-                <span class="fur-ugc__city">Thailand Premium Collection</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="fur-ugc__item">
-            <h3 class="sr-only">Gallery item</h3>
-            <div class="fur-ugc__img-wrap">
-              <img class="fur-ugc__img" src="assets/img/fur_ugc_4.png"
-                alt="Sleek home office setting with desk and bookshelf" width="400" height="400" loading="lazy">
-              <div class="fur-ugc__hover-info">
-                <span class="fur-ugc__author">Ceramic Vases</span>
-                <span class="fur-ugc__city">Thailand Premium Collection</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="fur-ugc__item">
-            <h3 class="sr-only">Gallery item</h3>
-            <div class="fur-ugc__img-wrap">
-              <img class="fur-ugc__img" src="assets/img/fur_ugc_5.png"
-                alt="Cozy breakfast nook with curved dining chairs" width="400" height="400" loading="lazy">
-              <div class="fur-ugc__hover-info">
-                <span class="fur-ugc__author">Wooden Products</span>
-                <span class="fur-ugc__city">Thailand Premium Collection</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="fur-ugc__item">
-            <h3 class="sr-only">Gallery item</h3>
-            <div class="fur-ugc__img-wrap">
-              <img class="fur-ugc__img" src="assets/img/fur_ugc_6.png"
-                alt="Outdoor patio deck styled with teak furniture" width="400" height="400" loading="lazy">
-              <div class="fur-ugc__hover-info">
-                <span class="fur-ugc__author">Paintings</span>
-                <span class="fur-ugc__city">Kerala Mural Arts</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-      <!-- /wp:pattern -->
-
-      <!-- wp-block-fur-lookbook-slider -->
-      <section id="wp-block-fur-lookbook-slider" class="fur-lookbook-slider" aria-labelledby="fur-lookbook-heading">
-        <div class="fur-lookbook-slider__container">
-
-          <!-- Header -->
-          <div class="fur-section-header fur-section-header--center">
-            <span class="fur-ugc__tag">#KhazanaStores</span>
-            <h2 id="fur-ugc-heading" class="fur-section-header__title">Inspired by <em>Your</em> Spaces</h2>
-            <p class="fur-section-header__subtitle">Real homes, authentic layouts. Share yours on Instagram with
-              #BHomeStyle to be featured.</p>
-          </div>
-
-          <!-- Slides Track -->
-          <div class="fur-lookbook-slider__track-wrap">
-            <div class="fur-lookbook-slider__track" id="fur-lookbook-track">
-
-              <!-- Slide 1: Balcony Curation -->
-              <div class="fur-lookbook-slider__slide">
-                <div class="fur-lookbook-slider__media">
-                  <img class="fur-lookbook-slider__img" src="assets/img/fur_lookbook_balcony.png"
-                    alt="Balcony curation lifestyle scene" width="1200" height="680" loading="lazy">
-
-                  <!-- Hotspot 1: Outdoor Plinth -->
-                  <div class="fur-lookbook-slider__hotspot" style="inset-block-start: 68%; inset-inline-start: 42%;">
-                    <button class="fur-lookbook-slider__hotspot-trigger"
-                      aria-label="View Plinth Dining Table Details"></button>
-                    <div class="fur-lookbook-slider__tooltip">
-                      <img class="fur-lookbook-slider__tooltip-img" src="assets/img/fur_chair_walnut.png"
-                        alt="Product image" width="100" height="100" loading="lazy">
-                      <div class="fur-lookbook-slider__tooltip-content">
-                        <span class="fur-lookbook-slider__tooltip-category">Outdoor Series</span>
-                        <h3 class="fur-lookbook-slider__tooltip-title">Armchair</h3>
-                        <span class="fur-lookbook-slider__tooltip-price">₹480</span>
-                        <a href="#" class="fur-lookbook-slider__tooltip-link">View Details &rarr;</a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Hotspot 2: Lounge Chair -->
-                  <div class="fur-lookbook-slider__hotspot" style="inset-block-start: 62%; inset-inline-start: 65%;">
-                    <button class="fur-lookbook-slider__hotspot-trigger"
-                      aria-label="View Sunlounger Chair Details"></button>
-                    <div class="fur-lookbook-slider__tooltip">
-                      <img class="fur-lookbook-slider__tooltip-img" src="assets/img/fur_chair_walnut.png"
-                        alt="Product image" width="100" height="100" loading="lazy">
-                      <div class="fur-lookbook-slider__tooltip-content">
-                        <span class="fur-lookbook-slider__tooltip-category">Seating</span>
-                        <h3 class="fur-lookbook-slider__tooltip-title">Sofa</h3>
-                        <span class="fur-lookbook-slider__tooltip-price">₹310</span>
-                        <a href="#" class="fur-lookbook-slider__tooltip-link">View Details &rarr;</a>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              <!-- Slide 2: Kitchen Curation -->
-              <div class="fur-lookbook-slider__slide">
-                <div class="fur-lookbook-slider__media">
-                  <img class="fur-lookbook-slider__img" src="assets/img/fur_lookbook_kitchen.png"
-                    alt="Kitchen curation lifestyle scene" width="1200" height="680" loading="lazy">
-
-                  <!-- Hotspot 1: Dining Chair -->
-                  <div class="fur-lookbook-slider__hotspot" style="inset-block-start: 62%; inset-inline-start: 65%;">
-                    <button class="fur-lookbook-slider__hotspot-trigger"
-                      aria-label="View Sunlounger Chair Details"></button>
-                    <div class="fur-lookbook-slider__tooltip">
-                      <img class="fur-lookbook-slider__tooltip-img" src="assets/img/fur_chair_walnut.png"
-                        alt="Product image" width="100" height="100" loading="lazy">
-                      <div class="fur-lookbook-slider__tooltip-content">
-                        <span class="fur-lookbook-slider__tooltip-category">Seating</span>
-                        <h3 class="fur-lookbook-slider__tooltip-title">Sofa</h3>
-                        <span class="fur-lookbook-slider__tooltip-price">₹310</span>
-                        <a href="#" class="fur-lookbook-slider__tooltip-link">View Details &rarr;</a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Hotspot 2: Chandelier Lamp -->
-                  <div class="fur-lookbook-slider__hotspot" style="inset-block-start: 62%; inset-inline-start: 65%;">
-                    <button class="fur-lookbook-slider__hotspot-trigger"
-                      aria-label="View Sunlounger Chair Details"></button>
-                    <div class="fur-lookbook-slider__tooltip">
-                      <img class="fur-lookbook-slider__tooltip-img" src="assets/img/fur_chair_walnut.png"
-                        alt="Product image" width="100" height="100" loading="lazy">
-                      <div class="fur-lookbook-slider__tooltip-content">
-                        <span class="fur-lookbook-slider__tooltip-category">Seating</span>
-                        <h3 class="fur-lookbook-slider__tooltip-title">Sofa</h3>
-                        <span class="fur-lookbook-slider__tooltip-price">₹310</span>
-                        <a href="#" class="fur-lookbook-slider__tooltip-link">View Details &rarr;</a>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              <!-- Slide 3: Reading Room Curation -->
-              <div class="fur-lookbook-slider__slide">
-                <div class="fur-lookbook-slider__media">
-                  <img class="fur-lookbook-slider__img" src="assets/img/fur_lookbook_reading.png"
-                    alt="Reading room curation lifestyle scene" width="1200" height="680" loading="lazy">
-
-                  <!-- Hotspot 1: Office Desk -->
-                  <div class="fur-lookbook-slider__hotspot" style="inset-block-start: 62%; inset-inline-start: 65%;">
-                    <button class="fur-lookbook-slider__hotspot-trigger"
-                      aria-label="View Sunlounger Chair Details"></button>
-                    <div class="fur-lookbook-slider__tooltip">
-                      <img class="fur-lookbook-slider__tooltip-img" src="assets/img/fur_chair_walnut.png"
-                        alt="Product image" width="100" height="100" loading="lazy">
-                      <div class="fur-lookbook-slider__tooltip-content">
-                        <span class="fur-lookbook-slider__tooltip-category">Seating</span>
-                        <h3 class="fur-lookbook-slider__tooltip-title">Sofa</h3>
-                        <span class="fur-lookbook-slider__tooltip-price">₹310</span>
-                        <a href="#" class="fur-lookbook-slider__tooltip-link">View Details &rarr;</a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Hotspot 2: Reading Armchair -->
-                  <div class="fur-lookbook-slider__hotspot" style="inset-block-start: 62%; inset-inline-start: 65%;">
-                    <button class="fur-lookbook-slider__hotspot-trigger"
-                      aria-label="View Sunlounger Chair Details"></button>
-                    <div class="fur-lookbook-slider__tooltip">
-                      <img class="fur-lookbook-slider__tooltip-img" src="assets/img/fur_chair_walnut.png"
-                        alt="Product image" width="100" height="100" loading="lazy">
-                      <div class="fur-lookbook-slider__tooltip-content">
-                        <span class="fur-lookbook-slider__tooltip-category">Seating</span>
-                        <h3 class="fur-lookbook-slider__tooltip-title">Sofa</h3>
-                        <span class="fur-lookbook-slider__tooltip-price">₹310</span>
-                        <a href="#" class="fur-lookbook-slider__tooltip-link">View Details &rarr;</a>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Pagination Controls -->
-          <div class="fur-lookbook-slider__nav" role="group" aria-label="Slide Selection">
-            <button class="fur-lookbook-slider__dot fur-lookbook-slider__dot--active"
-              aria-label="Go to Slide 1"></button>
-            <button class="fur-lookbook-slider__dot" aria-label="Go to Slide 2"></button>
-            <button class="fur-lookbook-slider__dot" aria-label="Go to Slide 3"></button>
-          </div>
-
-        </div>
-      </section>
-      <!-- /wp-block-fur-lookbook-slider -->
-
-      <!-- TFT CATEGORY DECK SECTION -->
-      <section id="wp-block-category-deck" class="tft-category-deck"
-        aria-label="Curated collections and journal highlights">
-        <div class="tft-category-deck__container">
-
-          <!-- Card 1: Design Consultation Featured -->
-          <article class="tft-category-deck__card tft-category-deck__card--featured">
-            <div class="tft-category-deck__card-content">
-              <span class="tft-category-deck__card-tag">THE KHAZANA SHOWROOM</span>
-              <h3 class="tft-category-deck__card-title">Experience Furniture<br>Beyond <span
-                  class="tft-category-deck__card-title-italic">the Screen</span></h3>
-              <p class="tft-category-deck__card-desc">Discover our exclusive international furniture collection from
-                Spain, Vietnam, and Thailand, available at our showroom. Experience premium sofas, armchairs, tables,
-                and more crafted with exceptional style, comfort, and quality.</p>
-              <a href="consultation.html" class="tft-category-deck__card-link">
-                <span>Explore Collections</span>
-                <span class="tft-category-deck__card-arrow-circle">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Card 2: Living Room -->
-          <article class="tft-category-deck__card tft-category-deck__card--split">
-            <div class="tft-category-deck__split-image-wrap">
-              <img src="assets/img/fur_living_split_new.png" alt="Living Room" class="tft-category-deck__split-img"
-                width="280" height="280" loading="lazy">
-              <div class="tft-category-deck__split-overlay">
-                <div class="tft-category-deck__split-header">
-                  <span class="tft-category-deck__split-num">01</span>
-                  <div class="tft-category-deck__split-icon-circle">
-                    <!-- Sofa SVG Icon -->
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 10v6M21 10v6M6 18h12M4 14h16M7 10c0-3 2-4 5-4s5 1 5 4" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="tft-category-deck__card-body">
-              <h3 class="tft-category-deck__card-title">Indoor Collection</h3>
-              <p class="tft-category-deck__card-desc">Elevate Your Indoor Spaces</p>
-              <a href="shop-rooms.html?room=living" class="tft-category-deck__card-link">
-                <span>VIEW COLLECTION</span>
-                <span class="tft-category-deck__card-arrow">→</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Card 3: Bedroom -->
-          <article class="tft-category-deck__card tft-category-deck__card--split">
-            <div class="tft-category-deck__split-image-wrap">
-              <img src="assets/img/fur_bedroom_split_new.png" alt="Bedroom" class="tft-category-deck__split-img"
-                width="280" height="280" loading="lazy">
-              <div class="tft-category-deck__split-overlay">
-                <div class="tft-category-deck__split-header">
-                  <span class="tft-category-deck__split-num">02</span>
-                  <div class="tft-category-deck__split-icon-circle">
-                    <!-- Bed SVG Icon -->
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M2 4v16M2 8h20M2 12h20M22 4v16" />
-                      <circle cx="7" cy="10" r="1" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="tft-category-deck__card-body">
-              <h3 class="tft-category-deck__card-title">Outdoor Collection</h3>
-              <p class="tft-category-deck__card-desc">Style That Lives Outdoors</p>
-              <a href="shop-rooms.html?room=bedroom" class="tft-category-deck__card-link">
-                <span>VIEW COLLECTION</span>
-                <span class="tft-category-deck__card-arrow">→</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Card 4: Dining Room -->
-          <article class="tft-category-deck__card tft-category-deck__card--split">
-            <div class="tft-category-deck__split-image-wrap">
-              <img src="assets/img/fur_dining_split_new.png" alt="Dining Room" class="tft-category-deck__split-img"
-                width="280" height="280" loading="lazy">
-              <div class="tft-category-deck__split-overlay">
-                <div class="tft-category-deck__split-header">
-                  <span class="tft-category-deck__split-num">03</span>
-                  <div class="tft-category-deck__split-icon-circle">
-                    <!-- Table/Chair SVG Icon -->
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M4 18v-4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 12V4" />
-                      <circle cx="12" cy="3" r="1" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="tft-category-deck__card-body">
-              <h3 class="tft-category-deck__card-title">Artifacts</h3>
-              <p class="tft-category-deck__card-desc">Stories Crafted in Every Detail</p>
-              <a href="shop-rooms.html?room=dining" class="tft-category-deck__card-link">
-                <span>VIEW COLLECTION</span>
-                <span class="tft-category-deck__card-arrow">→</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- TFT PREMIUM SERVICE STRIP -->
-          <section class="tft-services-strip" aria-label="Core services and values">
-
-            <!-- Left: 3 Service Features Row -->
-            <div class="tft-services-strip__main-features">
-
-              <!-- Feature 1: Sustainable Materials -->
-              <div class="tft-services-strip__feature-col">
-                <div class="tft-services-strip__feature-icon-wrap">
-                  <!-- Leaf Icon -->
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.58-1 9.58A7 7 0 0 1 11 20z"></path>
-                    <path d="M9 22v-4h4"></path>
-                  </svg>
-                </div>
-                <div class="tft-services-strip__feature-content">
-                  <h3 class="tft-services-strip__feature-title">SUSTAINABLE MATERIALS</h3>
-                  <p class="tft-services-strip__feature-desc">Responsibly sourced, naturally beautiful.</p>
-                </div>
-              </div>
-
-              <!-- Feature 2: Quality You Can Trust -->
-              <div class="tft-services-strip__feature-col">
-                <div class="tft-services-strip__feature-icon-wrap">
-                  <!-- Shield Check Icon -->
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    <polyline points="9 11 11 13 15 9"></polyline>
-                  </svg>
-                </div>
-                <div class="tft-services-strip__feature-content">
-                  <h3 class="tft-services-strip__feature-title">QUALITY YOU CAN TRUST</h3>
-                  <p class="tft-services-strip__feature-desc">Crafted to last, backed by our lifetime warranty.</p>
-                </div>
-              </div>
-
-              <!-- Feature 3: White-Glove Delivery -->
-              <div class="tft-services-strip__feature-col">
-                <div class="tft-services-strip__feature-icon-wrap">
-                  <!-- Truck Icon -->
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="1" y="3" width="15" height="13" rx="2" ry="2"></rect>
-                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
-                  </svg>
-                </div>
-                <div class="tft-services-strip__feature-content">
-                  <h3 class="tft-services-strip__feature-title">WHITE-GLOVE DELIVERY</h3>
-                  <p class="tft-services-strip__feature-desc">Delivered, assembled & placed with care.</p>
-                </div>
-              </div>
-
-              <!-- Feature 4: White-Glove Delivery -->
-              <div class="tft-services-strip__feature-col">
-                <div class="tft-services-strip__feature-icon-wrap">
-                  <!-- Truck Icon -->
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="1" y="3" width="15" height="13" rx="2" ry="2"></rect>
-                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
-                  </svg>
-                </div>
-                <div class="tft-services-strip__feature-content">
-                  <h3 class="tft-services-strip__feature-title">WHITE-GLOVE DELIVERY</h3>
-                  <p class="tft-services-strip__feature-desc">Delivered, assembled & placed with care.</p>
-                </div>
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
-      </section>
-
-
-      <!-- OUR LEGACY START -->
-      <div data-include="modules/our-legacy-section.html"></div>
-      <!-- OUR LEGACY END -->
-
-      <!-- FOOTER START -->
-      <div data-include="modules/community-form.html"></div>
-      <!-- FOOTER END -->
-
-      <!-- FOOTER START -->
-      <div data-include="modules/footer.html"></div>
-      <!-- FOOTER END -->
-
-    </main>
-
-  </div>
-
-  <!-- CART SIDEBAR START -->
-  <div data-include="modules/cart-sidebar.html"></div>
-  <!-- CART SIDEBAR END -->
-
-  <!-- PRODUCT INQUIRY START -->
-  <div data-include="modules/product-inquiry.html"></div>
-  <!-- PRODUCT INQUIRY END -->
-
-  <!-- ACCOUNT SIDEBAR START -->
-  <div data-include="modules/account-sidebar.html"></div>
-  <!-- ACCOUNT SIDEBAR END -->
-
-  <!-- Three.js Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <!-- Core Javascript -->
-  <script src="assets/js/include.js"></script>
-  <script src="assets/js/main.js"></script>
-
+        <button type="button" class="chev next" id="lookNext" aria-label="Next look"><svg viewBox="0 0 24 44"><path d="M4 4l14 18L4 40"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REEL STRIP -->
+  <section class="section" style="padding-top:0" aria-label="Featured pieces">
+    <div class="wrap"><div class="reels" id="reelStrip"></div></div>
+  </section>
+
+  <!-- BRAND / GIFTING DUO -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap duo">
+      <article>
+        <div class="ph"><img src="assets/images/brand-craft.webp" alt="Craftsmanship at Khazana Stores" loading="lazy"></div>
+        <h2>The Brand</h2>
+        <p>What makes a piece worth keeping is the hand behind it — cast, glazed and finished by craftspeople who sign their work with care.</p>
+        <a class="btn" href="about.html">Learn More</a>
+      </article>
+      <article>
+        <div class="ph"><img src="assets/images/cat-brass-sculptures.webp" alt="Brass sculpture gifting" loading="lazy"></div>
+        <h2>Art of Gifting</h2>
+        <p>From a small brass keepsake to a statement sculpture, we help you choose, wrap and deliver a gift that lands with meaning.</p>
+        <a class="btn" href="shop.html?cat=Brass+Gifts">Learn More</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CERAMIC COLLECTION -->
+  <section class="section alt-bg" id="ceramic">
+    <div class="wrap">
+      <div class="section-head"><h2>Ceramic Collection</h2><p>Thoughtfully crafted ceramic gifts that add warmth, style, and meaning to every occasion.</p></div>
+      <div class="prod-grid" id="ceramicGrid"></div>
+    </div>
+  </section>
+
+  <!-- FIXED COMPONENTS: STORE + NEWSLETTER -->
+  <div data-component="store-section"></div>
+  <div data-component="newsletter"></div>
+</main>
+
+<div data-component="quick-view-modal"></div>
+<div data-component="footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
-
 </html>

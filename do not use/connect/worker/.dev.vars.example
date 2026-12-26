@@ -1,0 +1,23 @@
+# ============================================================
+# Connect CRM — Local Development Secrets
+# Copy this file to worker/.dev.vars for local testing with "npx wrangler dev"
+# In production, set these secrets with: npx wrangler secret put <KEY>
+# ============================================================
+
+# Secret used to sign session cookies / JWT
+SESSION_SECRET=replace-with-a-random-32-character-secret-key-12345
+JWT_SECRET=replace-with-another-random-32-char-secret-67890
+
+# Resend.com API Key for transactional and campaign emails (optional in dev)
+# Get a key from https://resend.com
+RESEND_API_KEY=re_your_resend_api_key_here
+
+# Cloudflare Turnstile Secret Key (optional)
+# Get from Cloudflare Dashboard -> Turnstile
+TURNSTILE_SECRET_KEY=0x4AAAAAA...
+
+# Whitelisted Superadmin Email for testing
+ADMIN_EMAIL=admin@example.com
+
+# Allow generated OTP to be shown in dev response (set to false in production)
+ALLOW_DEV_OTP=true

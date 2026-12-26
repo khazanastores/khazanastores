@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing Contacts — Connect</title>
+  <meta name="description" content="Manage leads, subscribers, and CSV lists for email marketing.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/contacts.css">
+</head>
+<body class="admin-dashboard-page">
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <img src="images/logo.png" alt="Connect">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link" data-tooltip="Dashboard"><i class="fas fa-table-cells"></i></a>
+        <a href="users.html" class="sidebar-link" data-tooltip="Users"><i class="fas fa-users"></i></a>
+        <a href="contacts.html" class="sidebar-link active" data-tooltip="Contacts"><i class="fas fa-address-book"></i></a>
+        <a href="email-campaign.html" class="sidebar-link" data-tooltip="Email Campaigns"><i class="fas fa-envelope"></i></a>
+        <a href="whatsapp-campaign.html" class="sidebar-link" data-tooltip="WhatsApp Campaigns"><i class="fab fa-whatsapp"></i></a>
+        <a href="settings.html" class="sidebar-link" data-tooltip="Settings"><i class="fas fa-gear"></i></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="notifications.html" class="sidebar-link" data-tooltip="Notifications">
+          <i class="fas fa-bell"></i><span class="notif-badge"></span>
+        </a>
+        <a href="#" class="sidebar-link" data-tooltip="Navigation"><i class="fas fa-location-arrow"></i></a>
+      </div>
+    </aside>
+    <main class="dashboard-main">
+      <header class="top-bar">
+        <button class="mobile-sidebar-toggle" id="mobileMenuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <div class="top-tabs">
+          <button class="top-tab active" id="tabContacts"><i class="fas fa-address-book" style="margin-right:5px;font-size:12px;"></i> Contacts</button>
+        </div>
+        <div class="top-right">
+          <div class="avatar-group">
+            <div class="avatar-group-item" style="background:linear-gradient(135deg,#f0abfc,#c084fc);"></div>
+            <div class="avatar-group-item" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);"></div>
+            <div class="avatar-group-item" style="background:linear-gradient(135deg,#34d399,#10b981);"></div>
+            <div class="avatar-count">+6</div>
+          </div>
+          <span class="shared-label"><i class="fas fa-lock"></i> Shared</span>
+          <a href="settings.html" class="top-icon-btn" aria-label="Settings"><i class="fas fa-gear"></i></a>
+          <div class="profile-dropdown-container">
+            <div class="top-profile" id="topProfileBtn" style="background:linear-gradient(135deg,#93c5fd,#3b82f6);"></div>
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-user-info">
+                <div class="dropdown-avatar" style="background:linear-gradient(135deg,#93c5fd,#3b82f6);"></div>
+                <div class="dropdown-user-details">
+                  <strong>Admin User</strong>
+                  <span>admin@domain.com</span>
+                </div>
+              </div>
+              <div class="dropdown-badge"><span class="role-badge admin">Admin</span></div>
+              <div class="dropdown-divider"></div>
+              <a href="settings.html#sectionGeneral" class="dropdown-item"><i class="fas fa-gear"></i> General Settings</a>
+              <a href="settings.html#sectionSecurity" class="dropdown-item"><i class="fas fa-shield-halved"></i> Security Policy</a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item logout-btn" id="logoutBtn"><i class="fas fa-right-from-bracket"></i> Log Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="page-header">
+        <div>
+          <div class="page-breadcrumb">
+            <a href="dashboard.html"><i class="fas fa-table-cells" style="font-size:11px;"></i> Admin</a>
+            <span class="sep"><i class="fas fa-chevron-right"></i></span>
+            <a href="#">Marketing</a>
+            <span class="sep"><i class="fas fa-chevron-right"></i></span>
+            <a href="#">Contacts</a>
+          </div>
+          <h1 class="page-title">Marketing Contacts Directory</h1>
+        </div>
+        <div class="page-actions">
+          <button class="action-btn accent" id="btnOpenImport"><i class="fas fa-file-import" style="margin-right:6px;"></i> Import CSV</button>
+          <button class="action-btn filled" id="btnOpenAdd"><i class="fas fa-user-plus" style="margin-right:6px;"></i> Add Contact</button>
+        </div>
+      </div>
+      <div class="contacts-metrics-row">
+        <div class="metric-mini-card">
+          <span class="metric-label">Total Contacts</span>
+          <span class="metric-value" id="totalLeadsCount">0</span>
+        </div>
+        <div class="metric-mini-card">
+          <span class="metric-label">Active Subscriptions</span>
+          <span class="metric-value text-lime" id="activeLeadsCount">0</span>
+        </div>
+        <div class="metric-mini-card">
+          <span class="metric-label">Opted-Out (Unsubscribed)</span>
+          <span class="metric-value text-red" id="optOutLeadsCount">0</span>
+        </div>
+      </div>
+      <div class="contacts-filter-hub">
+        <div class="search-box-container">
+          <i class="fas fa-magnifying-glass search-icon"></i>
+          <input type="text" id="contactSearch" placeholder="Search by name, email, or phone...">
+        </div>
+        <div class="filter-dropdowns">
+          <select id="filterSource">
+            <option value="all">All Sources</option>
+            <option value="Manual Import">Manual Import</option>
+            <option value="Newsletter Form">Newsletter Form</option>
+            <option value="Ad Landing Form">Ad Landing Form</option>
+            <option value="Contact Inquiry">Contact Inquiry</option>
+          </select>
+          <select id="filterStatus">
+            <option value="all">All Statuses</option>
+            <option value="Subscribed">Subscribed</option>
+            <option value="Unsubscribed">Unsubscribed</option>
+          </select>
+        </div>
+      </div>
+      <div class="contacts-table-panel">
+        <div class="table-wrapper">
+          <table class="contacts-table">
+            <thead>
+              <tr>
+                <th>Contact Name</th>
+                <th>Email Address</th>
+                <th>Phone Number</th>
+                <th>Lead Source</th>
+                <th>Subscription Status</th>
+                <th>Created At</th>
+                <th style="text-align:right;width:120px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="contactsTableBody">
+              <tr>
+                <td colspan="7" class="loading-state">
+                  <i class="fas fa-circle-notch fa-spin"></i> Fetching contact database...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-footer">
+          <span class="pagination-info" id="paginationInfo">Showing 0 of 0 contacts</span>
+          <div class="pagination-btns">
+            <button class="page-btn" id="prevPageBtn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+            <button class="page-btn" id="nextPageBtn" disabled>Next <i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ADD CONTACT MODAL -->
+  <div class="modal-overlay" id="addContactModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fas fa-user-plus"></i> Add New Contact</h3>
+        <button class="modal-close-btn" id="closeAddModalBtn"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="addContactForm" onsubmit="event.preventDefault();">
+          <div class="form-row">
+            <label for="newContactName">Full Name <span class="text-red">*</span></label>
+            <input type="text" id="newContactName" class="form-input" placeholder="e.g. Ravi Shah" required>
+          </div>
+          <div class="form-row">
+            <label for="newContactEmail">Email Address <span class="text-red">*</span></label>
+            <input type="email" id="newContactEmail" class="form-input" placeholder="e.g. ravi@example.com" required>
+          </div>
+          <div class="form-row">
+            <label for="newContactPhone">Phone Number</label>
+            <input type="tel" id="newContactPhone" class="form-input" placeholder="e.g. +91 98765 43210">
+          </div>
+          <div class="form-row">
+            <label for="newContactSource">Lead Source</label>
+            <select id="newContactSource" class="form-input">
+              <option value="Manual Import">Manual Import</option>
+              <option value="Newsletter Form">Newsletter Form</option>
+              <option value="Ad Landing Form">Ad Landing Form</option>
+              <option value="Contact Inquiry">Contact Inquiry</option>
+            </select>
+          </div>
+          <div style="font-size:11px;color:var(--dash-text-secondary);margin-top:8px;">
+            <i class="fas fa-envelope-open" style="color:var(--dash-lime-dark);margin-right:4px;"></i>
+            An automated welcome email will be sent upon submission.
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn" id="cancelAddBtn">Cancel</button>
+        <button class="action-btn filled" id="saveAddBtn">Save Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSV IMPORT WIZARD MODAL -->
+  <div class="modal-overlay" id="importWizardModal">
+    <div class="modal-card import-card">
+      <div class="modal-header">
+        <h3><i class="fas fa-file-import"></i> Smart CSV Import Wizard</h3>
+        <button class="modal-close-btn" id="closeImportModalBtn"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="wizard-steps">
+        <div class="wizard-step active" id="step1Indicator">1. Upload CSV</div>
+        <div class="wizard-line"></div>
+        <div class="wizard-step" id="step2Indicator">2. Map Columns</div>
+        <div class="wizard-line"></div>
+        <div class="wizard-step" id="step3Indicator">3. Validate &amp; Save</div>
+      </div>
+      <div class="modal-body">
+        <div class="wizard-panel" id="importStep1">
+          <div class="csv-drop-area" id="csvDropZone">
+            <i class="fas fa-file-excel drop-icon"></i>
+            <h4>Drag &amp; Drop CSV File here</h4>
+            <p>or click to browse local files (max size 5MB)</p>
+            <input type="file" id="csvFileInput" accept=".csv" style="display:none;">
+          </div>
+        </div>
+        <div class="wizard-panel" id="importStep2" style="display:none;">
+          <p class="mapping-intro">Map the column headers of your CSV file to the database contact fields:</p>
+          <div class="mapping-grid">
+            <div class="mapping-row">
+              <span class="db-field">Full Name <span class="text-red">*</span></span>
+              <i class="fas fa-arrow-right-long font-arrow"></i>
+              <select class="csv-select" id="mapNameColumn"><option value="">Select CSV Header...</option></select>
+            </div>
+            <div class="mapping-row">
+              <span class="db-field">Email Address <span class="text-red">*</span></span>
+              <i class="fas fa-arrow-right-long font-arrow"></i>
+              <select class="csv-select" id="mapEmailColumn"><option value="">Select CSV Header...</option></select>
+            </div>
+            <div class="mapping-row">
+              <span class="db-field">Phone Number</span>
+              <i class="fas fa-arrow-right-long font-arrow"></i>
+              <select class="csv-select" id="mapPhoneColumn"><option value="">Select CSV Header...</option></select>
+            </div>
+            <div class="mapping-row">
+              <span class="db-field">Default Lead Source</span>
+              <i class="fas fa-arrow-right-long font-arrow"></i>
+              <select class="csv-select" id="importSource">
+                <option value="Manual Import">Manual Import</option>
+                <option value="Newsletter Form">Newsletter Form</option>
+                <option value="Ad Landing Form">Ad Landing Form</option>
+                <option value="Contact Inquiry">Contact Inquiry</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="wizard-panel" id="importStep3" style="display:none;">
+          <div class="validation-summary">
+            <div class="summary-indicator valid">
+              <span class="val-count" id="validRowCount">0</span>
+              <span class="val-label">Valid Rows Ready</span>
+            </div>
+            <div class="summary-indicator invalid">
+              <span class="val-count" id="invalidRowCount">0</span>
+              <span class="val-label">Invalid Rows Detected</span>
+            </div>
+          </div>
+          <div class="validation-logs-container" style="display:none;" id="validationLogsBox">
+            <h4 class="logs-title"><i class="fas fa-triangle-exclamation" style="color:var(--dash-text-secondary);"></i> Missing / Invalid Data Resolution Logs</h4>
+            <div class="logs-feed" id="validationLogsFeed"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn" id="btnImportPrev" style="display:none;">Back</button>
+        <button class="action-btn filled" id="btnImportNext" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="save-toast" id="toastMessage"></div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/contacts.js" defer></script>
+
+</body>
+</html>

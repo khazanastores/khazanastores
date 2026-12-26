@@ -1,0 +1,52 @@
+# ============================================================
+# Connect CRM — Worker Configuration Template
+# Copy this file to wrangler.toml and replace IDs with your Cloudflare resources
+# ============================================================
+name = "connect-api"
+main = "src/worker.js"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 1. Cloudflare D1 Database (npx wrangler d1 create connect-db)
+[[d1_databases]]
+binding = "DB"
+database_name = "connect-db"
+database_id = "YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# 2. Cloudflare KV Cache (npx wrangler kv namespace create connect-cache)
+[[kv_namespaces]]
+binding = "CACHE"
+id = "YOUR_KV_NAMESPACE_ID"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "YOUR_KV_NAMESPACE_ID"
+
+[[kv_namespaces]]
+binding = "OTP_STORE"
+id = "YOUR_KV_NAMESPACE_ID"
+
+[[kv_namespaces]]
+binding = "APP_CONFIG"
+id = "YOUR_KV_NAMESPACE_ID"
+
+# 3. Cloudflare R2 Asset Bucket (npx wrangler r2 bucket create connect-assets)
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "connect-assets"
+
+# 4. Public Environment Variables
+[vars]
+ADMIN_EMAIL = "admin@yourdomain.com"     # Whitelisted admin email for login
+CORS_ORIGIN = "*"                        # Or set to your domain e.g. "https://example.com"
+APP_NAME = "Connect"                     # Name displayed on login & email templates
+TURNSTILE_ENABLED = false                # Set true to enforce Cloudflare Turnstile captcha
+ALLOW_DEV_OTP = true                     # Set false in production!
+
+[dev]
+port = 8787
+local_protocol = "http"
+
+[build]
+command = ""

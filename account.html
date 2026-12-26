@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="black">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:,">
+  <title>My Account — Khazana Stores</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="inner" data-page="account">
+
+<div data-component="header"></div>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; My Account</div>
+      <h1>My Account</h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap acct">
+      <aside class="side" aria-label="Account navigation">
+        <button type="button" data-acct-tab="dashboard" class="active">Dashboard</button>
+        <button type="button" data-acct-tab="orders">My Orders</button>
+        <button type="button" data-acct-tab="track">Track Order</button>
+        <button type="button" data-acct-tab="profile">Profile</button>
+        <button type="button" data-acct-tab="login">Sign In / Register</button>
+      </aside>
+      <div>
+        <div data-acct-panel="dashboard">
+          <div class="stat-grid">
+            <div class="stat"><b>3</b><span>Orders</span></div>
+            <div class="stat"><b>1,250</b><span>Points</span></div>
+            <div class="stat"><b>Gold</b><span>Client Tier</span></div>
+          </div>
+          <h3 style="font-weight:400;font-size:20px;margin-bottom:8px">Latest Order</h3>
+          <div class="list-row">
+            <div><b style="font-weight:500">KS-2026-1042</b><div style="color:var(--muted)">Brass Blue Dancing Ganesha</div></div>
+            <span class="pill">Out for Delivery</span>
+            <a class="btn" href="product.html?id=0">View Item</a>
+          </div>
+          <div class="btnrow">
+            <a class="btn solid" href="shop.html">Continue Shopping</a>
+            <a class="btn" href="stores.html#appointment">Book Private Viewing</a>
+          </div>
+        </div>
+
+        <div data-acct-panel="orders" style="display:none">
+          <div class="list-row"><div><b style="font-weight:500">KS-2026-1042</b><div style="color:var(--muted)">24 Dec 2026 · Brass Blue Dancing Ganesha</div></div><span class="pill">Out for Delivery</span><b style="font-weight:500">₹1,590.00</b></div>
+          <div class="list-row"><div><b style="font-weight:500">KS-2026-0987</b><div style="color:var(--muted)">02 Dec 2026 · Ceramic Decorative Plate — Blue</div></div><span class="pill">Delivered</span><b style="font-weight:500">₹2,950.00</b></div>
+          <div class="list-row"><div><b style="font-weight:500">KS-2026-0911</b><div style="color:var(--muted)">18 Nov 2026 · Brass Green Ganesha</div></div><span class="pill">Delivered</span><b style="font-weight:500">₹19,500.00</b></div>
+        </div>
+
+        <div data-acct-panel="track" style="display:none">
+          <h3 style="font-weight:400;font-size:22px">Order KS-2026-1042</h3>
+          <div class="track-steps">
+            <div class="done">Confirmed</div>
+            <div class="done">Packed</div>
+            <div class="done">Out for Delivery</div>
+            <div>Delivered</div>
+          </div>
+          <p style="text-align:center;color:var(--muted)">Order <b style="color:var(--text)">KS-2026-1042</b> is out for delivery today with white-glove placement.</p>
+        </div>
+
+        <div data-acct-panel="profile" style="display:none">
+          <div class="panelbox">
+            <form class="form" data-demo-form data-success="Profile saved" data-success-msg="Your details have been updated.">
+              <div class="two">
+                <div class="field"><label for="p-name">Full Name *</label><input id="p-name" type="text" placeholder="Your name" data-req="1"><div class="msg">Required.</div></div>
+                <div class="field"><label for="p-mobile">Mobile *</label><input id="p-mobile" type="tel" placeholder="98795 54463" data-req="1" data-phone="1"><div class="msg">Enter 10-digit mobile.</div></div>
+              </div>
+              <div class="field"><label for="p-email">Email *</label><input id="p-email" type="email" placeholder="you@example.com" data-req="1" data-email="1"><div class="msg">Enter valid email.</div></div>
+              <button class="btn solid" type="submit">Save Changes</button>
+            </form>
+          </div>
+        </div>
+
+        <div data-acct-panel="login" style="display:none">
+          <div class="panelbox" style="max-width:520px">
+            <form class="form" data-demo-form data-success="Signed In" data-success-msg="Welcome back to Khazana Stores.">
+              <div class="field"><label for="l-id">Email or Mobile *</label><input id="l-id" type="text" placeholder="you@example.com" data-req="1"><div class="msg">Required.</div></div>
+              <div class="field"><label for="l-pw">Password *</label><input id="l-pw" type="password" placeholder="Your password" data-req="1"><div class="msg">Required.</div></div>
+              <button class="btn solid" type="submit" style="width:100%">Sign In</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-component="footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

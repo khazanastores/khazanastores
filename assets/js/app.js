@@ -287,9 +287,37 @@
     var rs = document.getElementById("reelStrip");
     if (pg) pg.innerHTML = PRODUCTS.slice(0, 6).map(homeProductCard).join("");
     if (cg) cg.innerHTML = PRODUCTS.slice(6).map(homeProductCard).join("");
-    if (rs) rs.innerHTML = (D.REELS || []).map(function (src) {
-      return '<div class="reel"><video src="' + src + '" autoplay muted loop playsinline></video></div>';
-    }).join("");
+    if (rs) {
+      rs.innerHTML = (D.REELS || []).map(function (src, i) {
+        var poster = PRODUCTS[i] ? PRODUCTS[i].img : "";
+        return '<div class="reel"><video data-src="' + src + '" poster="' + poster + '" preload="none" muted loop playsinline></video></div>';
+      }).join("");
+
+      var reelVideos = rs.querySelectorAll("video[data-src]");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var v = entry.target;
+            if (entry.isIntersecting) {
+              if (!v.getAttribute("src")) {
+                v.src = v.dataset.src;
+                v.load();
+              }
+              var p = v.play();
+              if (p && p.catch) p.catch(function () {});
+            } else if (v.getAttribute("src") && !v.paused) {
+              v.pause();
+            }
+          });
+        }, { rootMargin: "250px 0px", threshold: 0.1 });
+        reelVideos.forEach(function (v) { io.observe(v); });
+      } else {
+        reelVideos.forEach(function (v) {
+          v.src = v.dataset.src;
+          v.play().catch(function () {});
+        });
+      }
+    }
 
     /* Hero carousel */
     var slides = document.querySelectorAll(".slide"), dotsBox = document.getElementById("heroDots"), cur = 0, timer;

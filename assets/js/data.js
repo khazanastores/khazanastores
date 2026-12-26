@@ -38,6 +38,13 @@ window.KHAZANA_DATA = {
     { img: "assets/images/look-interior.webp", alt: "Styled interior at Khazana Stores", productId: 1 },
     { img: "assets/images/gifting-display.webp", alt: "Khazana Stores décor display", productId: 2 }
   ],
+  REELS: [
+    "assets/videos/reel-1.mp4",
+    "assets/videos/reel-2.mp4",
+    "assets/videos/reel-3.mp4",
+    "assets/videos/reel-4.mp4",
+    "assets/videos/reel-5.mp4"
+  ],
   FAQS: [
     ["Where is the store?", "Khazana Stores, Commerce House 2, Judges Bungalows Road, Bodakdev, Ahmedabad. Open every day, 10:30 AM – 8:30 PM."],
     ["Can I buy catalogue furniture online?", "Instore Catalogue furniture is view-only online. Inquire on WhatsApp for price and availability, experience the piece in store, and we arrange white-glove delivery."],

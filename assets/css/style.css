@@ -153,14 +153,9 @@ nav.main a:hover,nav.main a.active{opacity:1;text-decoration:underline;text-unde
 .look .chev.prev{left:-14px}.look .chev.next{right:-14px}
 
 /* reel strip & ceramic grid & duo */
-.reels{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;max-width:1500px;margin:0 auto}
-.reel{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:9/13.5;background:var(--panel);display:block}
-.reel img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-.reel:hover img{transform:scale(1.06)}
-.reel .chip{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:26px 12px 12px;background:linear-gradient(0deg,rgba(23,23,23,.82),rgba(23,23,23,0));color:#fff;border:0;border-radius:0}
-.reel .chip img{width:34px;height:34px;border-radius:5px;object-fit:cover;flex:0 0 auto}
-.reel .chip b{display:block;font-size:12.5px;font-weight:500;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
-.reel .chip span{font-size:12px;opacity:.9}
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;width:100%;max-width:1760px;margin:0 auto}
+.reel{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:9/16;background:var(--panel);display:block}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
 .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,9vw,180px);max-width:1760px;margin:0 auto}
 .duo article{text-align:center}
@@ -348,9 +343,12 @@ footer{border-top:1px solid var(--line);background:var(--bg2);transition:backgro
   nav.main a{font-size:11.5px;letter-spacing:.12em}
   nav.main{gap:16px}
 }
+@media(max-width:1280px){
+  .reels{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:1020px){
   .prod-grid{grid-template-columns:repeat(2,1fr)}
-  .reels{grid-template-columns:repeat(3,1fr)}
+  .reels{grid-template-columns:repeat(3,minmax(0,1fr))}
   .foot-grid{grid-template-columns:1fr 1fr}
   .look .chev.prev{left:0}.look .chev.next{right:0}
   .grid3{grid-template-columns:repeat(2,1fr)}
@@ -386,7 +384,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);transition:backgro
   .tiles{grid-template-columns:1fr}
   .tile{aspect-ratio:16/10}
   .features{grid-template-columns:1fr}
-  .reels{grid-template-columns:1fr 1fr}
+  .reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--header);color:var(--text);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
   .bottomnav a{text-align:center;padding:10px 2px 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
   .bottomnav a span{display:block;font-size:18px;line-height:1.2}
@@ -405,6 +403,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);transition:backgro
   .product h3{font-size:14px}
   .cat-card h3,.col-card h3{font-size:12.5px}
   .foot-grid{grid-template-columns:1fr}
+  .reels{grid-template-columns:1fr;max-width:360px}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}

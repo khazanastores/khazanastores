@@ -287,9 +287,8 @@
     var rs = document.getElementById("reelStrip");
     if (pg) pg.innerHTML = PRODUCTS.slice(0, 6).map(homeProductCard).join("");
     if (cg) cg.innerHTML = PRODUCTS.slice(6).map(homeProductCard).join("");
-    if (rs) rs.innerHTML = PRODUCTS.slice(0, 5).map(function (p) {
-      return '<a class="reel" href="product.html?id=' + p.id + '"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">'
-        + '<span class="chip"><img src="' + p.img + '" alt=""><span><b>' + esc(p.name) + '</b><span>' + p.price + '</span></span></span></a>';
+    if (rs) rs.innerHTML = (D.REELS || []).map(function (src) {
+      return '<div class="reel"><video src="' + src + '" autoplay muted loop playsinline></video></div>';
     }).join("");
 
     /* Hero carousel */

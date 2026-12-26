@@ -476,15 +476,35 @@
   function initCatalogueProduct() {
     var id = parseInt(new URLSearchParams(location.search).get("id") || "0", 10);
     var item = CATALOGUE[id] || CATALOGUE[0];
-    var thumbs = [item.img, "assets/images/showroom.webp", "assets/images/look-interior.webp", "assets/images/banner-furniture.webp"];
+    var slides = [item.img, "assets/images/showroom.webp", "assets/images/look-interior.webp", "assets/images/banner-furniture.webp"];
     var more = CATALOGUE.filter(function (x) { return x.cat === item.cat && x.id !== item.id; });
 
     document.getElementById("catProdCrumb").innerHTML = '<a href="index.html">Home</a> &nbsp;/&nbsp; <a href="catalogue.html">Instore Catalogue</a> &nbsp;/&nbsp; ' + esc(item.name);
     document.getElementById("catProdHeroTitle").textContent = item.name;
     document.getElementById("catProdDetail").innerHTML =
-      '<div class="split2"><div class="gallery"><div class="main"><img id="galMain" src="' + item.img + '" alt="' + esc(item.name) + '"></div>'
-      + '<div class="thumbs">' + thumbs.map(function (t, k) { return '<button type="button" class="' + (k === 0 ? 'active' : '') + '" data-thumb="' + t + '"><img src="' + t + '" alt="View ' + (k + 1) + '"></button>'; }).join("") + '</div></div>'
-      + '<div class="detail"><div class="eyebrow">' + esc(catName(item.cat)) + ' · Imported from Spain</div><h1>' + esc(item.name) + '</h1>'
+      '<div class="cat-slider" id="catSlider">'
+      + '<div class="cat-slider-stage" id="catSliderStage">'
+      + '<div class="cat-slider-track" id="catSliderTrack">'
+      + slides.map(function (src, k) {
+          return '<div class="cat-slide"><img src="' + src + '" alt="' + esc(item.name) + ' — view ' + (k + 1) + '"></div>';
+        }).join("")
+      + '</div>'
+      + '<button type="button" class="chev prev" id="catSlidePrev" aria-label="Previous image"><svg viewBox="0 0 24 44"><path d="M20 4L6 22l14 18"/></svg></button>'
+      + '<button type="button" class="chev next" id="catSlideNext" aria-label="Next image"><svg viewBox="0 0 24 44"><path d="M4 4l14 18L4 40"/></svg></button>'
+      + '</div>'
+      + '<div class="look-dots" id="catSlideDots">'
+      + slides.map(function (_, k) {
+          return '<button type="button" class="' + (k === 0 ? 'active' : '') + '" aria-label="View ' + (k + 1) + '"><span></span></button>';
+        }).join("")
+      + '</div>'
+      + '</div>'
+      + '<div class="lightbox" id="catLightbox" role="dialog" aria-label="Image zoom">'
+      + '<button type="button" class="lightbox-close" id="lbClose" aria-label="Close zoom">×</button>'
+      + '<button type="button" class="chev prev" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 44"><path d="M20 4L6 22l14 18"/></svg></button>'
+      + '<img class="lightbox-img" id="lbImg" src="" alt="' + esc(item.name) + '">'
+      + '<button type="button" class="chev next" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 44"><path d="M4 4l14 18L4 40"/></svg></button>'
+      + '</div>'
+      + '<div class="detail cat-detail-wrap"><div class="eyebrow">' + esc(catName(item.cat)) + ' · Imported from Spain</div><h1>' + esc(item.name) + '</h1>'
       + '<p class="muted">On display at our Bodakdev store. This is a view-only catalogue piece — sit in it, feel the material, and our team will share price and availability personally.</p>'
       + '<div class="spec"><div><span>Dimensions</span><b style="font-weight:500">' + esc(item.dims) + '</b></div>'
       + '<div><span>Material</span><b style="font-weight:500">' + esc(item.mat) + '</b></div>'
@@ -492,7 +512,82 @@
       + '<div><span>Where to see it</span><b style="font-weight:500">Khazana Stores, Bodakdev</b></div>'
       + '<div><span>Delivery</span><b style="font-weight:500">White-glove delivery &amp; installation</b></div></div>'
       + '<div class="btnrow"><a class="btn wa-btn" target="_blank" rel="noopener" href="' + waLink("Hello Khazana Stores, I am interested in the " + item.name + " (" + catName(item.cat) + ") from your Instore Catalogue. Please share price and availability.") + '">Inquire on WhatsApp</a>'
-      + '<a class="btn" href="stores.html#appointment">Book Private Viewing</a><a class="btn" href="tel:+919879554463">Call the Store</a></div></div></div>';
+      + '<a class="btn" href="stores.html#appointment">Book Private Viewing</a><a class="btn" href="tel:+919879554463">Call the Store</a></div></div>';
+
+    var slideIdx = 0;
+    var stage = document.getElementById("catSliderStage");
+    var track = document.getElementById("catSliderTrack");
+    var prevBtn = document.getElementById("catSlidePrev");
+    var nextBtn = document.getElementById("catSlideNext");
+    var slideEls = document.querySelectorAll("#catSlider .cat-slide");
+    var dotEls = document.querySelectorAll("#catSlideDots button");
+
+    function perView() { return window.innerWidth <= 640 ? 1 : 2; }
+    function maxSlide() { return Math.max(0, slideEls.length - perView()); }
+
+    function goSlide(n) {
+      slideIdx = Math.min(Math.max(n, 0), maxSlide());
+      var step = slideEls[0] ? slideEls[0].getBoundingClientRect().width + 16 : 0;
+      track.style.transform = "translateX(" + (-slideIdx * step) + "px)";
+      prevBtn.disabled = slideIdx === 0;
+      nextBtn.disabled = slideIdx === maxSlide();
+      dotEls.forEach(function (el, idx) { el.classList.toggle("active", idx === slideIdx); });
+    }
+
+    slideEls.forEach(function (sl, idx) {
+      var img = sl.querySelector("img");
+      if (img) {
+        img.addEventListener("click", function () {
+          if (dragMoved) return;
+          openLightbox(idx);
+        });
+      }
+    });
+    window.addEventListener("resize", function () { goSlide(slideIdx); });
+    goSlide(0);
+
+    prevBtn.addEventListener("click", function () { goSlide(slideIdx - 1); });
+    nextBtn.addEventListener("click", function () { goSlide(slideIdx + 1); });
+    dotEls.forEach(function (dot, idx) { dot.addEventListener("click", function () { goSlide(idx); }); });
+
+    /* Touch / pointer swipe support */
+    var startX = 0, dragMoved = false;
+    stage.addEventListener("pointerdown", function (e) { startX = e.clientX; dragMoved = false; });
+    stage.addEventListener("pointermove", function (e) { if (startX && Math.abs(e.clientX - startX) > 10) dragMoved = true; });
+    stage.addEventListener("pointerup", function (e) {
+      if (!startX) return;
+      var diff = e.clientX - startX;
+      startX = 0;
+      if (Math.abs(diff) > 45) goSlide(diff < 0 ? slideIdx + 1 : slideIdx - 1);
+      setTimeout(function () { dragMoved = false; }, 50);
+    });
+
+    /* Lightbox zoom */
+    var lb = document.getElementById("catLightbox");
+    var lbImg = document.getElementById("lbImg");
+    var lbIdx = 0;
+    function openLightbox(idx) {
+      lbIdx = (idx + slides.length) % slides.length;
+      lbImg.src = slides[lbIdx];
+      lbImg.classList.remove("zoomed");
+      lb.classList.add("open");
+    }
+    function closeLightbox() {
+      lb.classList.remove("open");
+      lbImg.classList.remove("zoomed");
+    }
+    lbImg.addEventListener("click", function (e) { e.stopPropagation(); lbImg.classList.toggle("zoomed"); });
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); openLightbox(lbIdx - 1); });
+    document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); openLightbox(lbIdx + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") openLightbox(lbIdx - 1);
+      if (e.key === "ArrowRight") openLightbox(lbIdx + 1);
+    });
+
     document.getElementById("catMoreGrid").innerHTML = more.map(catalogueCard).join("");
   }
 
